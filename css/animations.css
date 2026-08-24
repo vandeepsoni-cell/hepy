@@ -1,0 +1,118 @@
+/* ==========================================================================
+   HEPY ALGAE — animations.css
+   Keyframes, reveal primitives, and the reduced-motion contract.
+   GSAP owns the scroll-driven work; this file owns the ambient loops and
+   the "before JS runs" resting state so nothing flashes on load.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- keyframes */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -16px, 0); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50%      { opacity: .95; transform: scale(1.05); }
+}
+
+@keyframes scroll-cue {
+  0%   { transform: translateY(0); opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateY(15px); opacity: 0; }
+}
+
+@keyframes blob {
+  0%, 100% { border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }
+  33%      { border-radius: 58% 42% 44% 56% / 46% 58% 42% 54%; }
+  66%      { border-radius: 42% 58% 52% 48% / 58% 46% 54% 42%; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(18px, -22px, 0) rotate(3deg); }
+}
+
+/* --------------------------------------------------------------- ambient */
+
+.ring--outer { animation: spin 140s linear infinite; transform-origin: 50% 50%; }
+.ring--inner { animation: spin-rev 90s linear infinite; transform-origin: 50% 50%; }
+.story__ring { animation: spin 160s linear infinite; transform-origin: 50% 50%; }
+
+.hero__glow { animation: breathe 11s var(--ease-soft) infinite; }
+.core__glow { animation: breathe 9s var(--ease-soft) infinite; }
+.product__halo { animation: breathe 13s var(--ease-soft) infinite; }
+.promise__glow { animation: breathe 16s var(--ease-soft) infinite; }
+
+.hero__pack { animation: float-slow 8s var(--ease-soft) infinite; }
+.hero__scroll span { animation: scroll-cue 2.2s var(--ease-soft) infinite; }
+
+.botanical--a { animation: drift 26s var(--ease-soft) infinite; }
+.botanical--b { animation: drift 32s var(--ease-soft) infinite reverse; }
+.promise__leaf--1 { animation: drift 40s var(--ease-soft) infinite; }
+.promise__leaf--2 { animation: drift 52s var(--ease-soft) infinite reverse; }
+.promise__leaf--3 { animation: drift 46s var(--ease-soft) infinite; }
+
+.bowl__leaves { animation: float-slow 12s var(--ease-soft) infinite; transform-origin: 50% 50%; }
+.bowl__spoon { animation: float-slow 10s var(--ease-soft) infinite reverse; }
+
+/* --------------------------------------------------------------- reveal */
+
+/* Resting state applied by JS only when GSAP is live, so a no-JS visit
+   still shows fully-formed content. */
+.js-anim .reveal { opacity: 0; transform: translateY(34px); }
+.js-anim .hero__title .line > span,
+.js-anim .hero__sub,
+.js-anim .hero__copy,
+.js-anim .hero__cta,
+.js-anim .hero__est,
+.js-anim .hero__promise,
+.js-anim .hero__mark,
+.js-anim .hero__pack { opacity: 0; }
+
+/* gold rules draw themselves in */
+.js-anim .eyebrow i { transform: scaleX(0); transform-origin: left; }
+
+/* --------------------------------------------------------------- language */
+
+.lang-swap { animation: lang-fade .5s var(--ease-out); }
+@keyframes lang-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------- motion off */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js-anim .reveal,
+  .js-anim .hero__title .line > span,
+  .js-anim .hero__sub,
+  .js-anim .hero__copy,
+  .js-anim .hero__cta,
+  .js-anim .hero__est,
+  .js-anim .hero__promise,
+  .js-anim .hero__mark,
+  .js-anim .hero__pack { opacity: 1 !important; transform: none !important; }
+
+  .js-anim .eyebrow i { transform: none !important; }
+
+  .particles, .grain, .cursor { display: none !important; }
+  .loader { display: none !important; }
+  .arc { stroke-dashoffset: 0 !important; }
+}

@@ -1,0 +1,176 @@
+/* ==========================================================================
+   HEPY ALGAE — responsive.css
+   Breakpoints are compositional, not just "stack everything": the hero,
+   orbit, story and Gujarati sections each get a layout of their own on
+   small screens.
+   ========================================================================== */
+
+/* ------------------------------------------------------ 1440px and below */
+@media (max-width: 1440px) {
+  :root { --wrap: 1180px; }
+}
+
+/* ------------------------------------------------------ 1280px and below */
+@media (max-width: 1280px) {
+  :root { --wrap: 1080px; }
+
+  .nav__links { gap: 1.4rem; }
+  .nav__links a { font-size: .72rem; letter-spacing: .09em; }
+  .guj__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ------------------------------------------------------ 1200px and below */
+/* The full horizontal nav needs real room; below that it becomes the
+   full-screen menu rather than a cramped, wrapping link row. */
+@media (max-width: 1200px) {
+  .nav__links { display: none; }
+  .nav__cta { display: none; }
+  .burger { display: flex; }
+}
+
+/* ------------------------------------------------------ 1080px and below */
+@media (max-width: 1080px) {
+  .orbit { grid-template-columns: minmax(0, 1fr); }
+  .orbit__panel {
+    border-left: 0; border-top: 1px solid var(--gold-line);
+    padding-left: 0; padding-top: 2rem; text-align: center; max-width: 52ch; margin-inline: auto;
+  }
+  .orbit__panel-ico { margin-inline: auto; }
+
+  .story__inner { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .story__visual { order: -1; }
+  .story__visual img { width: min(46%, 210px); }
+  .story__stage p { margin-inline: auto; }
+  .story__dots { position: static; translate: none; display: flex; justify-content: center; margin-top: 2rem; }
+
+  .facts-panel__grid,
+  .contact__grid,
+  .product__grid { grid-template-columns: minmax(0, 1fr); }
+  .product__stage { order: -1; }
+}
+
+/* ------------------------------------------------------ 900px and below */
+@media (max-width: 900px) {
+  :root { --sec-y: clamp(4rem, 10vw, 6rem); }
+
+  .intro__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "art" "body";
+    text-align: left;
+  }
+  .intro__body { max-width: none; }
+
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ben-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ben--wide { grid-column: span 2; grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+  .why__row { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .why__ico { display: none; }
+
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .timeline::before { display: none; }
+  .tl { padding-top: 0; padding-left: 4.8rem; min-height: 56px; }
+
+  .who__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guj__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .care__meta { grid-template-columns: minmax(0, 1fr); }
+  .spec > div { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+
+  .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__brand { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------------------ 768px and below */
+@media (max-width: 768px) {
+  body { font-size: .97rem; }
+
+  /* Hero is recomposed for portrait: mark, type, then the pack sits in
+     flow underneath rather than bleeding off the corner. */
+  .hero {
+    min-height: auto;
+    padding-bottom: 0;
+    text-align: center;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero__inner { padding-bottom: 2rem; }
+  .hero__sub { letter-spacing: .12em; }
+  .hero__mark { width: 150px; }
+  .hero__pack {
+    position: relative; right: auto; bottom: auto;
+    width: min(62%, 260px);
+    margin: 0 auto;
+    z-index: 4;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .5));
+  }
+  .hero__scroll { display: none; }
+  .hero__cta { flex-direction: column; align-items: stretch; }
+  .hero__cta .btn { justify-content: center; }
+
+  .orbit__stage { max-width: 460px; }
+  .node { width: 66px; }
+  .node svg { width: 21px; height: 21px; }
+  .node span { font-size: .5rem; letter-spacing: .06em; }
+  .orbit__core { width: 42%; }
+  .core__note { display: none; }
+
+  .badge--a { top: 2%; left: -1%; }
+  .badge--b { bottom: 6%; right: -1%; }
+  .badge { padding: .5rem .9rem; font-size: .55rem; }
+  .badge strong { font-size: 1.05rem; }
+
+  .how__track { overflow: visible; }
+  .how__rail { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; }
+  .step { flex: 0 0 78%; scroll-snap-align: center; }
+
+  .story__pin { min-height: auto; padding-block: 4rem; }
+  .story__stages { min-height: 17rem; }
+}
+
+/* ------------------------------------------------------ 560px and below */
+@media (max-width: 560px) {
+  :root { --gut: 1.15rem; }
+
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .ben-grid { grid-template-columns: minmax(0, 1fr); }
+  .ben--wide { grid-column: span 1; }
+  .who__grid { grid-template-columns: minmax(0, 1fr); }
+  .guj__grid { grid-template-columns: minmax(0, 1fr); }
+  .foot__grid { grid-template-columns: minmax(0, 1fr); }
+
+  .nav__tag { display: none; }
+  .nav__name { font-size: 1.05rem; }
+
+  .chips { gap: .5rem; }
+  .chip { flex: 1 1 8rem; }
+
+  .orbit__stage { max-width: 340px; }
+  .node { width: 54px; }
+  .node svg { width: 18px; height: 18px; }
+  .node span { display: none; }
+
+  .contact__actions { display: grid; }
+  .contact__actions .btn { justify-content: center; }
+
+  .foot__bar { flex-direction: column; gap: .4rem; }
+}
+
+/* ------------------------------------------------------ pointer / hover */
+
+@media (hover: none) {
+  .cursor { display: none !important; }
+}
+
+@media (min-width: 1081px) and (hover: hover) and (pointer: fine) {
+  .cursor { display: block; }
+  body { cursor: none; }
+  a, button, .node, [data-tilt] { cursor: none; }
+}
+
+/* ------------------------------------------------------ print */
+
+@media print {
+  .nav, .menu, .totop, .grain, .cursor, .loader, .particles, .hero__scroll { display: none !important; }
+  body { background: #fff; color: #000; }
+  .section--dark, .section--forest, .hero, .story, .foot { background: #fff !important; color: #000 !important; }
+}
